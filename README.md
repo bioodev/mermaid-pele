@@ -29,6 +29,16 @@
 
 ## 📥 Instalación
 
+Desde npm:
+
+```bash
+npm install -g mermaid-pele
+```
+
+Como servidor MCP, sin instalar nada antes: comando `npx`, argumentos `["-y", "mermaid-pele", "mcp"]`.
+
+Desde un clon:
+
 ```bash
 git clone https://github.com/bioodev/mermaid-pele.git
 cd mermaid-pele

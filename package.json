@@ -12,7 +12,15 @@
     "build:js": "bun build bin/mermaid-pele.js --target=node --format=esm --outfile dist/mermaid-pele.mjs",
     "build:all": "node scripts/build-all.mjs"
   },
-  "keywords": [],
+  "keywords": [
+    "mermaid",
+    "diagrams",
+    "svg",
+    "cli",
+    "mcp",
+    "mcp-server",
+    "ai-agents"
+  ],
   "author": "Enrique Fernández Mora (@bioodev)",
   "license": "MIT",
   "type": "module",
@@ -35,7 +43,12 @@
   "files": [
     "bin",
     "src",
-    "README.md",
-    "scripts"
-  ]
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bioodev/mermaid-pele.git"
+  },
+  "homepage": "https://github.com/bioodev/mermaid-pele#readme",
+  "bugs": "https://github.com/bioodev/mermaid-pele/issues"
 }
