@@ -5,6 +5,6 @@ import { runMcpServer } from '../src/mcp.js';
 try {
   await runMcpServer();
 } catch (error) {
-  process.stderr.write(`pele-mcp: ${error?.stack || error}\n`);
+  process.stderr.write(`mermaid-pele-mcp: ${error?.stack || error}\n`);
   process.exitCode = 1;
 }

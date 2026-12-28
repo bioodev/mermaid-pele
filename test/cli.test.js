@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { decodePayload } from '../src/core.js';
 
-const BIN = fileURLToPath(new URL('../bin/pele-render.js', import.meta.url));
+const BIN = fileURLToPath(new URL('../bin/mermaid-pele.js', import.meta.url));
 
 function run(args, options = {}) {
   return spawnSync(process.execPath, [BIN, ...args], {
@@ -96,7 +96,7 @@ test('rechaza texto posicional junto con --source', () => {
 });
 
 test('--css-file carga el CSS desde archivo', () => {
-  const cssPath = `/tmp/opencode/pele-render-${process.pid}.css`;
+  const cssPath = `/tmp/opencode/mermaid-pele-${process.pid}.css`;
   writeFileSync(cssPath, '.pele-label { fill: #abcdef }');
   const res = run(['flowchart LR\n A --> B', '--css-file', cssPath, '--format', 'svg', '-Q']);
   assert.equal(res.status, 0);
@@ -104,7 +104,7 @@ test('--css-file carga el CSS desde archivo', () => {
 });
 
 test('--out escribe el archivo y no imprime base64', () => {
-  const path = `/tmp/opencode/pele-render-test-${process.pid}.b64`;
+  const path = `/tmp/opencode/mermaid-pele-test-${process.pid}.b64`;
   const res = run(['flowchart LR\n A --> B', '--out', path, '-Q']);
   assert.equal(res.status, 0);
   assert.equal(res.stdout, '');

@@ -12,13 +12,13 @@ import {
 } from './options.js';
 import { DIAGRAM_TYPES } from './types.js';
 
-const USAGE = `pele-render ${pkg.version} — Mermaid a SVG con Pele, empaquetado en base64 con pako.
+const USAGE = `mermaid-pele ${pkg.version} — Mermaid a SVG con Pele, empaquetado en base64 con pako.
 
 Uso:
-  pele-render [opciones] [source]
-  pele-render decode <base64|archivo> [--codec zlib] [--out archivo]
-  pele-render types [--json]
-  pele-render mcp
+  mermaid-pele [opciones] [source]
+  mermaid-pele decode <base64|archivo> [--codec zlib] [--out archivo]
+  mermaid-pele types [--json]
+  mermaid-pele mcp
 
 Entrada:
   [source]                  Texto Mermaid. Usa "-" para leer de stdin.
@@ -63,12 +63,12 @@ Otros:
       --list-types          Lista los 33 tipos soportados.
 
 Ejemplos:
-  pele-render "flowchart LR\\n A[Cliente] --> B[API]"
-  pele-render -f diagrama.mmd --theme dark -o diagrama.b64
-  pele-render -f diagrama.mmd --flatten --format svg -o diagrama.svg
-  pele-render --query "source=sequenceDiagram%0A%20A-%3E%3EB%3A%20hola&codec=gzip"
-  echo "flowchart LR; A-->B" | pele-render --format svg
-  pele-render decode diagrama.b64 --codec zlib -o diagrama.svg
+  mermaid-pele "flowchart LR\\n A[Cliente] --> B[API]"
+  mermaid-pele -f diagrama.mmd --theme dark -o diagrama.b64
+  mermaid-pele -f diagrama.mmd --flatten --format svg -o diagrama.svg
+  mermaid-pele --query "source=sequenceDiagram%0A%20A-%3E%3EB%3A%20hola&codec=gzip"
+  echo "flowchart LR; A-->B" | mermaid-pele --format svg
+  mermaid-pele decode diagrama.b64 --codec zlib -o diagrama.svg
 `;
 
 function errorText(error) {
@@ -216,7 +216,7 @@ async function renderCommand(argv) {
       return 1;
     }
     process.stderr.write(`${errorText(error)}\n`);
-    if (process.env.PELE_DEBUG && error?.stack) process.stderr.write(`${error.stack}\n`);
+    if (process.env.MERMAID_PELE_DEBUG && error?.stack) process.stderr.write(`${error.stack}\n`);
     return 2;
   }
 }
@@ -242,7 +242,7 @@ async function decodeCommand(argv) {
   }
   const { values, positionals } = parsed;
   if (values.help) {
-    process.stdout.write(`Uso: pele-render decode <base64|archivo> [--codec zlib] [-o archivo]\n`);
+    process.stdout.write(`Uso: mermaid-pele decode <base64|archivo> [--codec zlib] [-o archivo]\n`);
     return 0;
   }
 

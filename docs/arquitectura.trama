@@ -22,7 +22,7 @@ zona salida : RESULTADO
   color: 3
 
 nodo persona [entrada] Terminal
-  detalle: pele-render
+  detalle: mermaid-pele
   icono: console
 nodo agente [entrada] Agente de IA
   detalle: cliente MCP

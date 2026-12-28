@@ -5,11 +5,11 @@
   "main": "src/core.js",
   "scripts": {
     "test": "node --test",
-    "types": "node bin/pele-render.js types",
+    "types": "node bin/mermaid-pele.js types",
     "build": "node scripts/build.mjs",
     "build:aot": "node scripts/build.mjs --aot",
     "build:aot:trim": "node scripts/build.mjs --aot --trim",
-    "build:js": "bun build bin/pele-render.js --target=node --format=esm --outfile dist/pele-render.mjs",
+    "build:js": "bun build bin/mermaid-pele.js --target=node --format=esm --outfile dist/mermaid-pele.mjs",
     "build:all": "node scripts/build-all.mjs"
   },
   "keywords": [],
@@ -26,8 +26,8 @@
     "zod": "^4.6.7"
   },
   "bin": {
-    "pele-render": "bin/pele-render.js",
-    "pele-mcp": "bin/pele-mcp.js"
+    "mermaid-pele": "bin/mermaid-pele.js",
+    "mermaid-pele-mcp": "bin/mermaid-pele-mcp.js"
   },
   "exports": {
     ".": "./src/core.js"

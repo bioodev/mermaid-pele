@@ -5,12 +5,12 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { decodePayload } from '../src/core.js';
 
-const BIN = fileURLToPath(new URL('../bin/pele-mcp.js', import.meta.url));
-const CLI = fileURLToPath(new URL('../bin/pele-render.js', import.meta.url));
+const BIN = fileURLToPath(new URL('../bin/mermaid-pele-mcp.js', import.meta.url));
+const CLI = fileURLToPath(new URL('../bin/mermaid-pele.js', import.meta.url));
 
 async function connect(t) {
   const transport = new StdioClientTransport({ command: process.execPath, args: [BIN] });
-  const client = new Client({ name: 'pele-render-test', version: '0.0.1' });
+  const client = new Client({ name: 'mermaid-pele-test', version: '0.0.1' });
   await client.connect(transport);
   t.after(async () => {
     await client.close();
@@ -83,7 +83,7 @@ test('decode_payload reconstruye el SVG', async (t) => {
 
 test('el subcomando "mcp" arranca el mismo servidor', async (t) => {
   const transport = new StdioClientTransport({ command: process.execPath, args: [CLI, 'mcp'] });
-  const client = new Client({ name: 'pele-render-test', version: '0.0.1' });
+  const client = new Client({ name: 'mermaid-pele-test', version: '0.0.1' });
   await client.connect(transport);
   t.after(async () => {
     await client.close();

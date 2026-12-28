@@ -2,9 +2,9 @@
 
 ![Node.js](https://img.shields.io/badge/Node.js-20%2B-green?logo=nodedotjs) ![Pele](https://img.shields.io/badge/Pele-1.13.0-blue) ![MCP](https://img.shields.io/badge/MCP-stdio-blue) ![Bun](https://img.shields.io/badge/Bun-opcional-blue?logo=bun) ![Licencia](https://img.shields.io/badge/licencia-MIT-green)
 
-> Convierte diagramas **Mermaid** a SVG sin navegador, desde la terminal o desde un agente de IA por MCP. El comando se llama `pele-render`.
+> Convierte diagramas **Mermaid** a SVG sin navegador, desde la terminal o desde un agente de IA por MCP.
 
-![Ejemplo generado con pele-render: un agente usa pele-render para obtener un SVG o base64 comprimido](docs/img/ejemplo.svg)
+![Ejemplo generado con mermaid-pele: un agente usa mermaid-pele para obtener un SVG o base64 comprimido](docs/img/ejemplo.svg)
 
 ## ✨ Qué incluye
 
@@ -33,35 +33,35 @@
 git clone https://github.com/bioodev/mermaid-pele.git
 cd mermaid-pele
 npm ci
-npm link        # opcional: deja `pele-render` y `pele-mcp` en el PATH
+npm link        # opcional: deja `mermaid-pele` y `mermaid-pele-mcp` en el PATH
 ```
 
-Sin `npm link`, usa `node bin/pele-render.js` y `node bin/pele-mcp.js`.
+Sin `npm link`, usa `node bin/mermaid-pele.js` y `node bin/mermaid-pele-mcp.js`.
 
 ## 🚀 Uso
 
 ```bash
 # Base64 (zlib) por stdout, resumen por stderr
-pele-render "flowchart LR
+mermaid-pele "flowchart LR
   A[Cliente] --> B[API]"
 
 # Desde archivo, tema oscuro y CSS propio
-pele-render -f diagrama.mmd --theme dark --css "accent=#ff0000" -o diagrama.b64
+mermaid-pele -f diagrama.mmd --theme dark --css "accent=#ff0000" -o diagrama.b64
 
 # SVG directo
-pele-render -f diagrama.mmd --format svg -o diagrama.svg
+mermaid-pele -f diagrama.mmd --format svg -o diagrama.svg
 
 # JSON con metadatos (y el SVG si se pide)
-pele-render -f diagrama.mmd --format json --include-svg
+mermaid-pele -f diagrama.mmd --format json --include-svg
 
 # Query string (mismos parámetros; los flags tienen prioridad)
-pele-render --query "source=sequenceDiagram%0A%20%20A-%3E%3EB%3A%20hola&theme=dark&codec=gzip"
+mermaid-pele --query "source=sequenceDiagram%0A%20%20A-%3E%3EB%3A%20hola&theme=dark&codec=gzip"
 
 # Stdin
-echo "flowchart LR; A-->B" | pele-render --format svg
+echo "flowchart LR; A-->B" | mermaid-pele --format svg
 
 # Verificar / recuperar el SVG desde un payload
-pele-render decode diagrama.b64 -o diagrama.svg
+mermaid-pele decode diagrama.b64 -o diagrama.svg
 ```
 
 ### Opciones
@@ -133,16 +133,16 @@ Todo el CSS se inyecta en un `<style>` **dentro del SVG**, así que el archivo e
 
 ```bash
 # Variables sueltas (se añade --pele- automáticamente)
-pele-render -f d.mmd --var bg=#fffcf0 --var accent=#205ea6
+mermaid-pele -f d.mmd --var bg=#fffcf0 --var accent=#205ea6
 
 # Reglas por clase o por nodo
-pele-render -f d.mmd --css '
+mermaid-pele -f d.mmd --css '
   .pele-node[data-id="api"] rect { stroke: #205ea6; stroke-width: 2 }
   .pele-edge { stroke-dasharray: 4 4 }
 '
 
 # Variable + regla en la misma llamada
-pele-render -f d.mmd --css "surface=#f2f0e5; .pele-label { font-weight: 600 }"
+mermaid-pele -f d.mmd --css "surface=#f2f0e5; .pele-label { font-weight: 600 }"
 ```
 
 Variables más útiles: `--pele-bg`, `--pele-fg`, `--pele-muted`, `--pele-line`, `--pele-surface`, `--pele-surface-alt`, `--pele-border`, `--pele-accent`, `--pele-critical`, `--pele-font`, `--pele-font-mono`, `--pele-radius` y `--pele-series-1` … `--pele-series-8`.
@@ -154,7 +154,7 @@ Variables más útiles: `--pele-bg`, `--pele-fg`, `--pele-muted`, `--pele-line`,
 Pele usa variables CSS (`var(--pele-*)`). Los navegadores las resuelven, pero **librsvg** (Eye of GNOME, Nautilus, ImageMagick), Word y LibreOffice no: muestran el SVG negro o incompleto. `--flatten` sustituye cada variable por su valor final antes de entregar el archivo:
 
 ```bash
-pele-render -f diagrama.mmd --theme light --flatten --format svg -o diagrama.svg
+mermaid-pele -f diagrama.mmd --theme light --flatten --format svg -o diagrama.svg
 ```
 
 El SVG queda con colores fijos, así que se ve igual en cualquier visor y se puede incrustar en documentos. También funciona por query (`flatten=true`) y en MCP (`flatten: true`).
@@ -174,9 +174,9 @@ Configuración en **OpenCode** (`~/.config/opencode/opencode.json`):
 ```json
 {
   "mcp": {
-    "pele-render": {
+    "mermaid-pele": {
       "type": "local",
-      "command": ["node", "/ruta/a/mermaid-pele/bin/pele-mcp.js"],
+      "command": ["node", "/ruta/a/mermaid-pele/bin/mermaid-pele-mcp.js"],
       "enabled": true
     }
   }
@@ -188,9 +188,9 @@ En **Claude Desktop / Claude Code**:
 ```json
 {
   "mcpServers": {
-    "pele-render": {
+    "mermaid-pele": {
       "command": "node",
-      "args": ["/ruta/a/mermaid-pele/bin/pele-mcp.js"]
+      "args": ["/ruta/a/mermaid-pele/bin/mermaid-pele-mcp.js"]
     }
   }
 }
@@ -225,7 +225,7 @@ decodePayload(result.base64); // vuelve al SVG
 
 `flowchart`, `sequence`, `class`, `state`, `er`, `journey`, `gantt`, `pie`, `quadrantChart`, `requirement`, `gitGraph`, `c4`, `mindmap`, `timeline`, `kanban`, `sankey`, `xychart`, `block`, `packet`, `architecture`, `radar`, `treemap`, `venn`, `wardley`, `cynefin`, `usecase`, `agentflow`, `swimlane`, `eventmodeling`, `ishikawa`, `railroad`, `treeView`, `info`.
 
-`pele-render types` imprime la lista con la cabecera que detecta cada uno.
+`mermaid-pele types` imprime la lista con la cabecera que detecta cada uno.
 
 ## 📦 Binario con Bun
 
@@ -233,13 +233,13 @@ Requiere [Bun](https://bun.sh) ≥ 1.3 **solo para compilar**. El binario result
 
 ```bash
 npm run build
-# dist/pele-render  (ejecutable)
-# dist/pele-mcp     (wrapper de 54 B: ejecuta "pele-render mcp")
+# dist/mermaid-pele  (ejecutable)
+# dist/mermaid-pele-mcp     (wrapper de 54 B: ejecuta "mermaid-pele mcp")
 
-./dist/pele-render --version
-./dist/pele-render "flowchart LR; A-->B"
-./dist/pele-mcp                     # servidor MCP
-./dist/pele-render mcp              # lo mismo, sin wrapper
+./dist/mermaid-pele --version
+./dist/mermaid-pele "flowchart LR; A-->B"
+./dist/mermaid-pele-mcp                     # servidor MCP
+./dist/mermaid-pele mcp              # lo mismo, sin wrapper
 ```
 
 Instalarlo en el PATH:
@@ -267,23 +267,23 @@ Compilar para otras plataformas (Bun descarga el runtime del target la primera v
 
 ```bash
 npm run build:all
-# dist/pele-render-linux-x64
-# dist/pele-render-linux-arm64
-# dist/pele-render-darwin-x64
-# dist/pele-render-darwin-arm64
-# dist/pele-render-windows-x64.exe
-# + wrappers pele-mcp-<plataforma>
+# dist/mermaid-pele-linux-x64
+# dist/mermaid-pele-linux-arm64
+# dist/mermaid-pele-darwin-x64
+# dist/mermaid-pele-darwin-arm64
+# dist/mermaid-pele-windows-x64.exe
+# + wrappers mermaid-pele-mcp-<plataforma>
 ```
 
 Si prefieres un archivo pequeño en vez de un ejecutable:
 
 ```bash
 npm run build:js
-# dist/pele-render.mjs (~2,4 MB): un solo archivo, sin node_modules
-node dist/pele-render.mjs "flowchart LR; A-->B"
+# dist/mermaid-pele.mjs (~2,4 MB): un solo archivo, sin node_modules
+node dist/mermaid-pele.mjs "flowchart LR; A-->B"
 ```
 
-El `package.json` se incrusta en el bundle, así que el binario no lee archivos del proyecto en runtime. Para MCP, apunta el cliente a `dist/pele-mcp` (sin argumentos) o al binario con `["mcp"]`.
+El `package.json` se incrusta en el bundle, así que el binario no lee archivos del proyecto en runtime. Para MCP, apunta el cliente a `dist/mermaid-pele-mcp` (sin argumentos) o al binario con `["mcp"]`.
 
 ## 🧪 Pruebas
 

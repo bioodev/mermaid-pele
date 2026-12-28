@@ -11,10 +11,10 @@ if (trim && !aot) {
 
 mkdirSync('dist', { recursive: true });
 
-const bunArgs = ['build', 'bin/pele-render.js', '--compile'];
+const bunArgs = ['build', 'bin/mermaid-pele.js', '--compile'];
 if (aot) bunArgs.push('--aot');
 if (trim) bunArgs.push('--trim');
-bunArgs.push('--outfile', 'dist/pele-render');
+bunArgs.push('--outfile', 'dist/mermaid-pele');
 
 process.stderr.write(`Compilando${aot ? ' con AOT' : ''}${trim ? ' + trim' : ''}...\n`);
 const result = spawnSync('bun', bunArgs, { stdio: 'inherit' });
@@ -25,9 +25,9 @@ if (result.status !== 0) {
 
 // Wrapper para arrancar el MCP con el mismo binario (unos 100 MB menos).
 writeFileSync(
-  'dist/pele-mcp',
-  '#!/bin/sh\nexec "$(dirname "$0")/pele-render" mcp "$@"\n',
+  'dist/mermaid-pele-mcp',
+  '#!/bin/sh\nexec "$(dirname "$0")/mermaid-pele" mcp "$@"\n',
 );
-chmodSync('dist/pele-mcp', 0o755);
+chmodSync('dist/mermaid-pele-mcp', 0o755);
 
-process.stderr.write('\nListo: dist/pele-render (binario) y dist/pele-mcp (wrapper)\n');
+process.stderr.write('\nListo: dist/mermaid-pele (binario) y dist/mermaid-pele-mcp (wrapper)\n');

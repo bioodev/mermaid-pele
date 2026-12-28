@@ -102,7 +102,7 @@ function structuredResult(result, opts) {
 }
 
 export function createServer() {
-  const server = new McpServer({ name: 'pele-render', version: pkg.version });
+  const server = new McpServer({ name: 'mermaid-pele', version: pkg.version });
 
   server.registerTool(
     'render_mermaid',
@@ -179,7 +179,7 @@ export async function runMcpServer() {
   const server = createServer();
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  if (process.env.PELE_MCP_DEBUG) {
-    process.stderr.write(`pele-render MCP ${pkg.version} listo (stdio)\n`);
+  if (process.env.MERMAID_PELE_MCP_DEBUG) {
+    process.stderr.write(`mermaid-pele MCP ${pkg.version} listo (stdio)\n`);
   }
 }
