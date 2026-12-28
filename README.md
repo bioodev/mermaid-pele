@@ -37,6 +37,18 @@ npm install -g mermaid-pele
 
 Como servidor MCP, sin instalar nada antes: comando `npx`, argumentos `["-y", "mermaid-pele", "mcp"]`.
 
+Binario para Linux x64, sin Node ni Bun (glibc 2.17 o superior):
+
+```bash
+curl -LO https://github.com/bioodev/mermaid-pele/releases/download/v0.1.0/mermaid-pele-0.1.0-linux-x64.tar.gz
+curl -LO https://github.com/bioodev/mermaid-pele/releases/download/v0.1.0/SHA256SUMS
+sha256sum -c SHA256SUMS
+tar xzf mermaid-pele-0.1.0-linux-x64.tar.gz mermaid-pele
+install -Dm755 mermaid-pele ~/.local/bin/mermaid-pele
+```
+
+Con el binario, el servidor MCP se arranca con `mermaid-pele mcp`.
+
 Desde un clon:
 
 ```bash
