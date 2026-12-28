@@ -224,6 +224,16 @@ En **Claude Desktop / Claude Code**:
 
 La respuesta trae el base64 en `content[0].text` y los metadatos en `structuredContent` (tipo, dimensiones, codec, bytes).
 
+## 🧠 Skill para tu agente
+
+La [skill](skill/SKILL.md) le explica a tu agente cuándo y cómo usar `mermaid-pele`:
+
+```bash
+npx skills add bioodev/mermaid-pele
+```
+
+La skill son solo instrucciones: el programa se instala aparte.
+
 ## 🧩 API programática
 
 ```js
