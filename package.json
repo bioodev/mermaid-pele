@@ -1,0 +1,41 @@
+{
+  "name": "mermaid-pele",
+  "version": "0.1.0",
+  "description": "Mermaid a SVG con Pele, empaquetado en base64 con pako. CLI y MCP.",
+  "main": "src/core.js",
+  "scripts": {
+    "test": "node --test",
+    "types": "node bin/pele-render.js types",
+    "build": "node scripts/build.mjs",
+    "build:aot": "node scripts/build.mjs --aot",
+    "build:aot:trim": "node scripts/build.mjs --aot --trim",
+    "build:js": "bun build bin/pele-render.js --target=node --format=esm --outfile dist/pele-render.mjs",
+    "build:all": "node scripts/build-all.mjs"
+  },
+  "keywords": [],
+  "author": "Enrique Fernández Mora (@bioodev)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "pako": "^2.2.0",
+    "pele": "^1.13.0",
+    "zod": "^4.6.7"
+  },
+  "bin": {
+    "pele-render": "bin/pele-render.js",
+    "pele-mcp": "bin/pele-mcp.js"
+  },
+  "exports": {
+    ".": "./src/core.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "scripts"
+  ]
+}

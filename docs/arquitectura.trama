@@ -1,0 +1,47 @@
+trama 1
+id: mermaid-pele
+tipo: arquitectura
+titulo: mermaid-pele
+subtitulo: Mermaid a SVG sin navegador, para personas y agentes
+fuente: src/
+icono: chart-box-outline
+autor: bioodev
+fecha: dic 2026
+
+insignia: Node.js 20+ | console
+insignia: licencia MIT | license
+
+zona entrada : ENTRADA
+  icono: account-group
+  color: 1
+zona nucleo : NÚCLEO
+  icono: package-variant-closed
+  color: 2
+zona salida : RESULTADO
+  icono: monitor
+  color: 3
+
+nodo persona [entrada] Terminal
+  detalle: pele-render
+  icono: console
+nodo agente [entrada] Agente de IA
+  detalle: cliente MCP
+  icono: robot-outline
+nodo core [nucleo] core.js
+  detalle: Pele + CSS
+  icono: package-variant-closed
+nodo svg [salida] SVG
+  detalle: autocontenido
+  icono: monitor
+nodo b64 [salida] base64
+  detalle: comprimido con pako
+  icono: text-box-outline
+
+persona -> core
+agente -> core
+core -> svg
+core -> b64
+
+cifra: 33 | tipos | chart-box-outline
+cifra: 3 | tools MCP | tools
+limite: No es Mermaid.js | alert-circle-outline
