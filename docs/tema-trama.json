@@ -1,0 +1,11 @@
+{
+  "paper": "#F3FAF9",
+  "ink": "#0B2B33",
+  "accent": "#007A80",
+  "grey": "#45636B",
+  "line": "#6F9095",
+  "routes": ["#007A80", "#45636B", "#0B2B33"],
+  "zones": ["#45636B", "#007A80", "#0B2B33"],
+  "logo": "assets/logo.svg",
+  "mark": "assets/logo-mark.svg"
+}
