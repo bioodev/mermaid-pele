@@ -3,17 +3,17 @@ version: alpha
 name: mermaid-pele
 description: Identidad de mermaid-pele, Mermaid a SVG sin navegador.
 colors:
-  primary: "#142414"
-  secondary: "#B8336A"
-  tertiary: "#2F6B1F"
-  neutral: "#F5F8F2"
-  surface: "#E6EEDF"
-  muted: "#4C5F49"
-  line: "#7E9178"
-  neutral-dark: "#111410"
-  primary-on-dark: "#F5F8F2"
-  secondary-on-dark: "#FF6B9D"
-  tertiary-on-dark: "#57C639"
+  primary: "#2A1014"
+  secondary: "#1F6F8B"
+  tertiary: "#B3261E"
+  neutral: "#FFF6F3"
+  surface: "#F8E6E1"
+  muted: "#6B4A4E"
+  line: "#9C7F82"
+  neutral-dark: "#141010"
+  primary-on-dark: "#FFF6F3"
+  secondary-on-dark: "#5FB3D1"
+  tertiary-on-dark: "#DF473F"
 typography:
   headline:
     fontFamily: URW Gothic
@@ -63,7 +63,7 @@ pide a un agente. Tono directo y concreto.
 
 ## Colors
 
-Alga y frambuesa. El verde alga (`tertiary`) es el color de marca: cola, zonas y enlaces. La frambuesa
+Ladrillo y mar. El rojo (`tertiary`) es el color de marca: cola, zonas y enlaces. El azul mar
 (`secondary`) se reserva para el nodo del logo y para detalles; no marca errores. En oscuro se usan
 los tokens `*-on-dark`.
 
@@ -95,8 +95,8 @@ node cli/trama-render.mjs --trama <repo>/docs/arquitectura.trama --view arquitec
 El ejemplo se regenera desde la raíz de este repo:
 
 ```bash
-mermaid-pele -f docs/ejemplo.mmd --theme light --flatten --var bg=#F5F8F2 --var fg=#142414 \
-  --var line=#2F6B1F --var surface=#E6EEDF --var border=#2F6B1F --format svg -o docs/img/ejemplo.svg
+mermaid-pele -f docs/ejemplo.mmd --theme light --flatten --var bg=#FFF6F3 --var fg=#2A1014 \
+  --var line=#B3261E --var surface=#F8E6E1 --var border=#B3261E --format svg -o docs/img/ejemplo.svg
 ```
 
 ## Do's and Don'ts

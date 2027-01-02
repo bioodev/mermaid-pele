@@ -9,9 +9,9 @@
 <p>Convierte diagramas Mermaid a SVG desde la terminal<br>o desde un agente de IA por MCP.</p>
 
 <p>
-  <img src="https://img.shields.io/badge/versi%C3%B3n-0.1.0-2F6B1F" alt="Versión 0.1.0">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-2F6B1F" alt="Licencia MIT"></a>
-  <img src="https://img.shields.io/badge/Node.js-20%2B-2F6B1F?logo=nodedotjs&logoColor=white" alt="Node.js 20 o superior">
+  <img src="https://img.shields.io/badge/versi%C3%B3n-0.1.0-B3261E" alt="Versión 0.1.0">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-B3261E" alt="Licencia MIT"></a>
+  <img src="https://img.shields.io/badge/Node.js-20%2B-B3261E?logo=nodedotjs&logoColor=white" alt="Node.js 20 o superior">
 </p>
 
 <p>
