@@ -1,11 +1,11 @@
 {
-  "paper": "#F3FAF9",
-  "ink": "#0B2B33",
-  "accent": "#007A80",
-  "grey": "#45636B",
-  "line": "#6F9095",
-  "routes": ["#007A80", "#45636B", "#0B2B33"],
-  "zones": ["#45636B", "#007A80", "#0B2B33"],
+  "paper": "#F5F8F2",
+  "ink": "#142414",
+  "accent": "#2F6B1F",
+  "grey": "#4C5F49",
+  "line": "#7E9178",
+  "routes": ["#2F6B1F", "#4C5F49", "#142414"],
+  "zones": ["#4C5F49", "#2F6B1F", "#142414"],
   "logo": "assets/logo.svg",
   "mark": "assets/logo-mark.svg"
 }
